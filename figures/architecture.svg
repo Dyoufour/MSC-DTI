@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="678" viewBox="0 0 1120 678" role="img" aria-labelledby="title desc">
+  <title id="title">MSC-DTI model architecture</title>
+  <desc id="desc">The drug branch gates M3Mol token vectors with a projected Morgan fingerprint. The protein branch uses ESM-2 residue vectors. Each branch applies two convolution layers. Shared bidirectional attention, residual mixing, masked max pooling and concatenation feed one classifier for the chosen dataset.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0 0L6 3L0 6Z" fill="#526881"/>
+    </marker>
+    <style>
+      text {font-family:Arial,Helvetica,sans-serif;text-anchor:middle;fill:#172f49}
+      .name {font-size:23px;font-weight:700}
+      .sub {font-size:18px;fill:#41576f}
+      .kind {font-size:16px;font-weight:700;letter-spacing:1.6px}
+      .drug {fill:#00685e}
+      .prot {fill:#424b9b}
+      .flow {fill:none;stroke:#526881;stroke-width:2;stroke-linejoin:round;marker-end:url(#arrow)}
+      .white {fill:#fff}
+    </style>
+  </defs>
+  <rect width="1120" height="678" rx="16" fill="#f7f9fc"/>
+  <!-- Two parallel feature paths, followed by one shared interaction block. -->
+  <rect x="20" y="20" width="604" height="304" rx="16" fill="#e1f4ef"/>
+  <rect x="642" y="20" width="458" height="304" rx="16" fill="#ebeefc"/>
+  <text x="322" y="53" class="kind drug">DRUG  /  SMILES</text>
+  <text x="871" y="53" class="kind prot">PROTEIN  /  AMINO ACIDS</text>
+  <g fill="#fff" stroke="#a0d8cb" stroke-width="1.5">
+    <rect x="40" y="71" width="274" height="78" rx="10"/>
+    <rect x="330" y="71" width="274" height="78" rx="10"/>
+    <rect x="40" y="180" width="564" height="55" rx="10"/>
+  </g>
+  <text x="177" y="103" class="name drug">M3Mol</text>
+  <text x="177" y="130" class="sub">768 features per token</text>
+  <text x="467" y="103" class="name drug">Morgan fingerprint</text>
+  <text x="467" y="130" class="sub">Radius 2 · 2,048 bits</text>
+  <path class="flow" d="M177 149V178"/>
+  <path class="flow" d="M467 149V178"/>
+  <text x="322" y="214" font-size="20" font-weight="bold" class="drug">Gated fusion with projected fingerprint</text>
+  <path class="flow" d="M322 235V262"/>
+  <rect x="40" y="264" width="564" height="44" rx="9" fill="#08796c"/>
+  <text x="322" y="293" font-size="20" font-weight="bold" class="white">Drug CNN · 384 → 768 channels</text>
+
+  <rect x="662" y="71" width="418" height="164" rx="10" fill="#fff" stroke="#b9c4f0" stroke-width="1.5"/>
+  <text x="871" y="109" class="name prot">ESM-2 · 650M</text>
+  <text x="871" y="143" class="sub">Layer 33 · 1,280 features per residue</text>
+  <text x="871" y="173" class="sub">First 1,022 residues</text>
+  <text x="871" y="203" class="sub">Start and end tokens removed</text>
+  <path class="flow" d="M871 235V262"/>
+  <rect x="662" y="264" width="418" height="44" rx="9" fill="#4e58a9"/>
+  <text x="871" y="293" font-size="20" font-weight="bold" class="white">Protein CNN · 384 → 768 channels</text>
+
+  <path class="flow" d="M322 308V351"/>
+  <path class="flow" d="M871 308V351"/>
+  <rect x="20" y="353" width="1080" height="135" rx="14" fill="#fff" stroke="#c6d5e3" stroke-width="1.5"/>
+  <text x="560" y="386" class="name">Bidirectional cross-attention</text>
+  <text x="560" y="413" class="sub">4 heads · shared query, key, value and output projections</text>
+  <g font-size="19" font-weight="bold">
+    <rect x="51" y="431" width="489" height="40" rx="8" fill="#e1f4ef"/>
+    <text x="295" y="457" class="drug">Drug tokens attend to residues</text>
+    <rect x="580" y="431" width="489" height="40" rx="8" fill="#ebeefc"/>
+    <text x="825" y="457" class="prot">Residues attend to drug tokens</text>
+  </g>
+  <path class="flow" d="M295 488V512"/>
+  <path class="flow" d="M825 488V512"/>
+  <rect x="20" y="514" width="1080" height="64" rx="12" fill="#e7eef5"/>
+  <text x="560" y="541" font-size="20" font-weight="bold">Per branch · 0.5 × CNN + 0.5 × attention</text>
+  <text x="560" y="565" class="sub">Masked max pooling over tokens or residues</text>
+  <path class="flow" d="M560 578V602"/>
+  <rect x="20" y="604" width="1080" height="54" rx="12" fill="#162f49"/>
+  <text x="560" y="638" class="white" font-size="21" font-weight="bold">Concatenate (1,536)   →   MLP   →   One binary score per drug–protein pair</text>
+</svg>

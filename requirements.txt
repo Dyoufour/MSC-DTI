@@ -1,0 +1,2 @@
+# Only the CPU module demo and tests require PyTorch.
+torch>=1.12.1
