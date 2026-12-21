@@ -141,7 +141,7 @@ $$
 
 ## 代码与数据
 
-公开的 PyTorch 模块包括[门控融合](msc_dti/fusion.py)和[共享双向交叉注意力](msc_dti/interaction.py)。[训练版本](results/README.md#模型实现)默认使用一个 512 维隐藏层，DTI 另保留 1,024 → 512 的双隐藏层版本。[运行示例](demo.py)使用合成张量，便于单独检查两种模块的计算过程。完整训练流程、原始样本和模型权重未公开。
+公开的 PyTorch 模块包括[门控融合](msc_dti/fusion.py)和[共享双向交叉注意力](msc_dti/interaction.py)。[训练版本](results/README.md#模型实现)默认使用一个 512 维隐藏层，DTI 另保留 1,024 → 512 的双隐藏层版本。[运行示例](demo.py)使用合成张量，便于单独检查两种模块的计算过程。
 
 ```sh
 python -m pip install -r requirements.txt
